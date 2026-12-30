@@ -21,5 +21,25 @@ pipeline {
                 '''
             }
         }
+        stage('Test') {
+            agent {
+                docker{
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                    if [ -f build/index.html ]; then
+                        echo "build/index.html exists."
+                    else
+                        echo "build/index.html was not found in the workspace." >&2
+                        exit 1
+                    fi
+
+                    CI=true npm test -- --watchAll=false
+                '''
+            }
+        }
     }
 }
