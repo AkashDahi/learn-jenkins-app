@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Build') {
             agent {
-                docker{
+                docker {
                     image 'node:18-alpine'
                     reuseNode true
                 }
@@ -21,42 +21,47 @@ pipeline {
                 '''
             }
         }
-        stage('Test') {
-            agent {
-                docker{
-                    image 'node:18-alpine'
-                    reuseNode true
-                }
-            }
-            steps {
-                sh '''
-                    if [ -f build/index.html ]; then
-                        echo "build/index.html exists."
-                    else
-                        echo "build/index.html was not found in the workspace." >&2
-                        exit 1
-                    fi
+        stage('Run Tests')
+        {
+            parallel {
+                stage('Test') {
+                    agent {
+                        docker{
+                            image 'node:18-alpine'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh '''
+                            if [ -f build/index.html ]; then
+                                echo "build/index.html exists."
+                            else
+                                echo "build/index.html was not found in the workspace." >&2
+                                exit 1
+                            fi
 
-                    CI=true npm test -- --watchAll=false
-                '''
-            }
-        }
-        stage('E2E Tests') {
-            agent {
-                docker{
-                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
-                    reuseNode true
+                            CI=true npm test -- --watchAll=false
+                        '''
+                    }
+                }
+                stage('E2E Tests') {
+                    agent {
+                        docker{
+                            image 'mcr.microsoft.com/playwright:v1.66.0-noble'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh '''
+                            npm install serve
+                            node_modules/.bin/serve -s build &
+                            sleep 20
+                            npx playwright test --reporter=html
+                        '''
+                    }
                 }
             }
-            steps {
-                sh '''
-                    npm install serve
-                    node_modules/.bin/serve -s build &
-                    sleep 20
-                    npx playwright test --reporter=html
-                '''
-            }
-        }
+        }        
     }
 
     post {
