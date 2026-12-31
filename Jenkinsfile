@@ -1,6 +1,6 @@
 pipeline {
     agent any
-
+    // Stages define the sequence of tasks to be executed in the pipeline.
     stages {
         stage('Build') {
             agent {
