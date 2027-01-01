@@ -71,6 +71,22 @@ pipeline {
                     }
                 }
             }
-        }        
+        } 
+        stage('Deploy') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                    echo "Deploying the application..."
+                    # Add your deployment commands here
+                    npm install netlify-cli -g
+                    nerlify --version
+                '''
+            }
+        }       
     }
 }
