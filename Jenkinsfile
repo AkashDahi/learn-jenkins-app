@@ -4,6 +4,7 @@ pipeline {
     environment {
         // Define environment variables that can be used throughout the pipeline.
         NETLIFY_SITE_ID = '9a4171cc-0985-4e9c-ba5e-841df44d9e06'
+        NETLIFY_AUTH_TOKEN = credentials('netlify-token')
     }
     stages {
         stage('Build') {
