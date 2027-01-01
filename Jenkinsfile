@@ -86,7 +86,7 @@ pipeline {
                 }
             }
             environment {
-                NODE_EXTRA_CA_CERTS = '/etc/ssl/certs/amdocsRoot.crt'
+                NODE_EXTRA_CA_CERTS = '/etc/ssl/certs/amdocsROOT.crt'
             }
             steps {
                 sh '''
