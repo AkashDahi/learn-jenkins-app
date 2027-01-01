@@ -5,6 +5,7 @@ pipeline {
         // Define environment variables that can be used throughout the pipeline.
         NETLIFY_SITE_ID = '9a4171cc-0985-4e9c-ba5e-841df44d9e06'
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+        NODE_TLS_REJECT_UNAUTHORIZED = '0'
     }
     stages {
         stage('Build') {
@@ -82,11 +83,7 @@ pipeline {
                 docker {
                     image 'node:18-alpine'
                     reuseNode true
-                    args '-v /usr/local/share/ca-certificates/amdocsROOT.crt:/etc/ssl/certs/amdocsROOT.crt:ro'
                 }
-            }
-            environment {
-                NODE_EXTRA_CA_CERTS = '/etc/ssl/certs/amdocsROOT.crt'
             }
             steps {
                 sh '''
