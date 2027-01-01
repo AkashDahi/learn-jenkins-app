@@ -1,6 +1,10 @@
 pipeline {
     agent any
     // Stages define the sequence of tasks to be executed in the pipeline.
+    environment {
+        // Define environment variables that can be used throughout the pipeline.
+        NETLIFY_SITE_ID = '9a4171cc-0985-4e9c-ba5e-841df44d9e06'
+    }
     stages {
         stage('Build') {
             agent {
@@ -85,6 +89,8 @@ pipeline {
                     # Add your deployment commands here
                     npm install netlify-cli
                     node_modules/.bin/netlify --version
+                    echo "Deploying to Netlify site ID: $NETLIFY_SITE_ID"
+                    
                 '''
             }
         }       
