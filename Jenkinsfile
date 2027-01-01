@@ -82,7 +82,11 @@ pipeline {
                 docker {
                     image 'node:18-alpine'
                     reuseNode true
+                    args '-v /usr/local/share/ca-certificates/amdocsROOT.crt:/etc/ssl/certs/amdocsROOT.crt:ro'
                 }
+            }
+            environment {
+                NODE_EXTRA_CA_CERTS = '/etc/ssl/certs/amdocsRoot.crt'
             }
             steps {
                 sh '''
