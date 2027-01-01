@@ -84,7 +84,7 @@ pipeline {
                     echo "Deploying the application..."
                     # Add your deployment commands here
                     npm install netlify-cli -g
-                    nerlify --version
+                    netlify --version
                 '''
             }
         }       
